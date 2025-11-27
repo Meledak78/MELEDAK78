@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menunggu Pembayaran</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #4a90e2, #1e3c72);
+    color: white;
+    flex-direction: column;
+  }
+
+  .container {
+    text-align: center;
+    background: rgba(255,255,255,0.05);
+    padding: 30px 25px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: #fff;
+  }
+
+  /* Spinner */
+  .spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(255,255,255,0.2);
+    border-top-color: #00d0ff;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Progress bar (opsional) */
+  .progress-container {
+    width: 100%;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+    height: 12px;
+  }
+
+  .progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #00d0ff;
+    animation: progressAnim 5s linear forwards; /* contoh 5 detik */
+  }
+
+  @keyframes progressAnim {
+    to { width: 100%; }
+  }
+
+  .note {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #cce6ff;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Menunggu Pembayaran</h2>
+  <div class="spinner"></div>
+  <div class="progress-container">
+    <div class="progress-bar"></div>
+  </div>
+  <div class="note">
+    Mohon tunggu, sistem sedang memverifikasi pembayaran Anda.
+  </div>
+</div>
+
+</body>
+</html>

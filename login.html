@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Akun MELEDAK78</title>
+<style>
+body {
+  margin: 0; padding: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #4a90e2, #9013fe);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.card {
+  width: 92%;
+  max-width: 420px;
+  background: #ffffffdd;
+  backdrop-filter: blur(6px);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+h2 { text-align:center; margin-bottom:20px; color:#333; }
+label { display:block; margin-top:12px; color:#444; font-weight:600; }
+input { width:100%; padding:10px; margin-top:6px; border:1px solid #ccc; border-radius:10px; background:#fafafa; }
+input:focus { border-color:#7d3cff; box-shadow:0 0 5px #bda5ff; background:#fff; }
+button { width:100%; padding:14px; margin-top:22px; background:#7d3cff; color:#fff; border:none; border-radius:10px; font-weight:bold; cursor:pointer; }
+button:hover { background:#5d22d8; transform:scale(1.03); }
+.footer { text-align:center; margin-top:15px; font-size:12px; color:#777; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Login Akun</h2>
+
+  <label>Username</label>
+  <input type="text" id="loginUsername" placeholder="Masukkan username" required>
+
+  <label>Password</label>
+  <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+
+  <button onclick="loginUser()">Masuk</button>
+
+  <div class="footer">Version 0.1.2</div>
+</div>
+
+<script>
+function loginUser() {
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
+
+    // Ambil data user dari localStorage
+    const stored = JSON.parse(localStorage.getItem("userData"));
+
+    if (!stored) {
+        alert("Belum ada akun. Silakan daftar dulu.");
+        return;
+    }
+
+    if (username === stored.username && password === stored.password) {
+        // Simpan user aktif
+        localStorage.setItem("activeUser", username);
+
+        // Redirect ke beranda
+        window.location.href = "beranda.html";
+    } else {
+        alert("Username atau password salah!");
+    }
+}
+</script>
+
+</body>
+</html>

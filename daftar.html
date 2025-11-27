@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Akun MELEDAK78</title>
+<style>
+  body {
+    margin: 0; padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #4a90e2, #9013fe);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .card {
+    width: 92%;
+    max-width: 420px;
+    background: #ffffffdd;
+    backdrop-filter: blur(6px);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  }
+  h2 { text-align:center; margin-bottom:20px; color:#333; }
+  label { display:block; margin-top:12px; color:#444; font-weight:600; }
+  input, select { width:100%; padding:10px; margin-top:6px; border:1px solid #ccc; border-radius:10px; background:#fafafa; }
+  input:focus, select:focus { border-color:#7d3cff; box-shadow:0 0 5px #bda5ff; background:#fff; }
+  button { width:100%; padding:14px; margin-top:22px; background:#7d3cff; color:#fff; border:none; border-radius:10px; font-weight:bold; cursor:pointer; }
+  button:hover { background:#5d22d8; transform:scale(1.03); }
+  .footer { text-align:center; margin-top:15px; font-size:12px; color:#777; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <form id="daftarForm">
+    <h2>Daftar Akun</h2>
+
+    <label>Username</label>
+    <input type="text" id="username" required>
+
+    <label>Password</label>
+    <input type="password" id="password" required>
+
+    <label>Konfirmasi Password</label>
+    <input type="password" id="confirmPassword" required>
+
+    <label>Email (Opsional)</label>
+    <input type="email" id="email">
+
+    <label>Nomor Telepon (Opsional)</label>
+    <input type="text" id="phone">
+
+    <label>Nama Bank / E-Wallet</label>
+    <select id="bankSelect" required>
+      <option value="">-- Pilih Bank / E-Wallet --</option>
+      <option>BCA</option><option>BRI</option><option>Bank Jago</option><option>BNI</option><option>Mandiri</option><option>CIMB Niaga</option>
+      <option>BSI</option><option>BTN</option><option>Danamon</option><option>Permata</option>
+      <option>OVO</option><option>DANA</option><option>Gopay</option><option>ShopeePay</option><option>LinkAja</option>
+    </select>
+
+    <label>Nama Rekening</label>
+    <input type="text" id="rekNama" required>
+
+    <label>Nomor Rekening</label>
+    <input type="text" id="rekNomor" required>
+
+    <button type="submit">Lanjut</button>
+
+    <div class="footer">Version 0.1.2</div>
+  </form>
+</div>
+
+<script>
+document.getElementById("daftarForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let username = document.getElementById("username").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let confirmPassword = document.getElementById("confirmPassword").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let bank = document.getElementById("bankSelect").value;
+  let rekNama = document.getElementById("rekNama").value.trim();
+  let rekNomor = document.getElementById("rekNomor").value.trim();
+
+  if(password !== confirmPassword){
+    alert("Password tidak sama!");
+    return;
+  }
+
+  let userData = {
+    username,
+    password,
+    email,
+    phone,
+    bank,
+    rekNama,
+    rekNomor,
+    saldo: 0
+  };
+
+  localStorage.setItem("userData", JSON.stringify(userData));
+  localStorage.setItem("saldoUser", "0");
+
+  alert("Daftar berhasil! Silakan login.");
+  window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

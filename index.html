@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="shortcut icon" href="logo.ico">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MELEDAK 78 GAME SLOT TERBAIK SEPANJANG MASA</title>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    :root{
+        --accent: #00d0ff; /* warna highlight */
+    }
+
+    body {
+        margin: 0;
+        background: #222;
+        font-family: Arial, sans-serif;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+        color: #fff;
+    }
+
+    /* ==================== TOPBAR ==================== */
+    .topbar {
+        height: 60px;
+        background: #222;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 15px;
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 1001;
+    }
+    .topbar img { height: 55px; display:block; }
+
+    /* ==================== HAMBURGER ==================== */
+    .hamburger {
+        width: 36px;
+        height: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+    }
+    .hamburger .bar {
+        width: 26px;
+        height: 3.5px;
+        background: #fff;
+        border-radius: 2px;
+        transition: 0.25s ease;
+    }
+    .hamburger.open .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.open .bar:nth-child(2) { opacity: 0; }
+    .hamburger.open .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ==================== SIDEBAR ==================== */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: -260px;
+        width: 260px;
+        height: 100%;
+        background: #1e1e1e;
+        box-shadow: -2px 0 8px rgba(0,0,0,0.4);
+        transition: 0.3s ease;
+        padding-top: 60px;
+        display: flex;
+        flex-direction: column;
+        z-index: 1000;
+    }
+    .sidebar.open { right: 0; }
+
+    .sidebar-header {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 60px;
+        background: #222;
+        border-bottom: 1px solid #333;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 15px;
+    }
+    .sidebar-header img { height: 40px; display:block; }
+
+    .close-btn { font-size: 22px; cursor: pointer; color: #fff; }
+
+    .sidebar-menu { padding-top: 20px; flex: 1; }
+
+    .sidebar a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        margin: 8px 10px;
+        font-size: 15px;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        background: #222;
+        transition: 0.18s ease;
+    }
+    .sidebar a i { font-size: 18px; width: 24px; text-align:center; }
+    .sidebar a:hover { background:#2c2c2c; transform: translateY(-2px); }
+    .sidebar a.active { background: var(--accent); color:#000; }
+    .sidebar a.active i { color:#000; }
+
+    .sidebar-footer {
+        padding: 12px 0;
+        text-align: center;
+        color: #cfefff;
+        border-top: 1px solid #333;
+        font-size: 13px;
+        margin-top: auto;
+    }
+
+    /* ==================== OVERLAY ==================== */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 999; }
+    .overlay.show { display:block; }
+
+    /* ==================== MENU KATEGORI ==================== */
+    .menu-kategori {
+        margin-top: 60px;
+        background: #3C3C4C;
+        padding: 12px 8px;
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding-left: 10px;
+    }
+    .menu-kategori a {
+        min-width: 90px;
+        padding: 10px 6px;
+        background: #333;
+        color: #fff;
+        border-radius: 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex-shrink: 0;
+        text-decoration: none;
+        transition: 0.18s;
+        align-items:center;
+    }
+    .menu-kategori a i { font-size: 18px; }
+    .menu-kategori a:hover { background:#444; transform: translateY(-2px); }
+    .menu-kategori a.active { background: var(--accent); color:#000; }
+
+    /* ==================== MARQUEE ==================== */
+    .marquee-box {
+        background: #2c2c35;
+        padding: 10px 8px;
+        overflow: hidden;
+        border-top: 1px solid #444;
+        border-bottom: 1px solid #444;
+        white-space: nowrap;
+    }
+    .marquee-text {
+        display: inline-block;
+        padding-left: 100%;
+        color: #f5d85c;
+        animation: marquee 12s linear infinite;
+    }
+    @keyframes marquee {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-100%); }
+    }
+
+    /* ==================== BANNER SLIDER (FIX) ==================== */
+    .slider-container {
+        width: 100%;
+        height: 160px;
+        overflow: hidden;
+        position: relative;
+        margin-top: 8px;
+        padding: 0 12px;           /* beri padding supaya border-radius terlihat */
+        box-sizing: border-box;
+    }
+    .slider-wrapper {
+        display: flex;
+        height: 100%;
+        transition: transform 0.6s ease;
+        will-change: transform;
+    }
+    .slider-wrapper img {
+        width: 100%;
+        height: 100%;
+        
+        flex-shrink: 0;
+        object-fit: cover;
+    }
+    /* optional: indicator dots */
+    .dots {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        z-index: 5;
+    }
+    .dot {
+        width: 8px; height: 8px;
+        border-radius:50%;
+        background: rgba(255,255,255,0.3);
+        transition: 0.18s;
+    }
+    .dot.active { background: var(--accent); transform: scale(1.1); }
+
+    /* ==================== CONTENT ==================== */
+    main.content { padding: 12px; }
+    .content-box {
+        background: #0077E8;
+        color: white;
+        font-size: 14px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        display: inline-block;
+        margin-top: 18px; /* sedikit ruang dari banner */
+    }
+
+    /* ==================== GAME GRID ==================== */
+    .game-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+    .game-item {
+        background: #2d2d2d;
+        border-radius: 10px;
+        padding: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.18s;
+        text-decoration: none;
+        color: #fff;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+    .game-item:hover { transform: translateY(-4px); background:#3a3a3a; }
+.game-item img {
+    width: 100%;
+    height: auto;      /* ikut tinggi asli */
+    object-fit: contain; 
+    border-radius: 8px;
+    background: #111;  /* biar tidak kosong saat gambar memanjang */
+    padding: 4px;
+}
+    .game-name { margin-top:6px; font-size:13px; color:#fff; }
+
+    /* responsive tweaks */
+    @media (max-width: 720px) {
+        .game-grid { grid-template-columns: repeat(2, 1fr); }
+        .slider-container { height: 140px; }
+    }
+    /* =============== BOTTOM NAV ================= */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #1e1e1e;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 2000;
+}
+
+.bottom-nav a {
+    flex: 1;
+    text-align: center;
+    color: #d9d9d9;
+    text-decoration: none;
+    padding: 10px 0;
+    font-size: 12px;
+    transition: 0.25s ease;
+}
+
+.bottom-nav a i {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.bottom-nav a.active {
+    color: var(--accent);
+}
+
+.bottom-nav a:hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* memberi ruang konten agar tidak ketutup navbar bawah */
+body { padding-bottom: 70px; }
+
+.blog {
+  padding: 5px 20px;
+}
+
+.paraf {
+  padding: 1px 20px;
+}
+
+/* WATERMARK BAWAH NORMAL */
+.watermark {
+    text-align: center;
+    color: white;
+    font-size: 15px;
+    padding: 50px 0 25px 0;
+}
+/* ====== USER BOX (USERNAME + SALDO) ====== */
+.user-info-box {
+    background: #2b2b2b;
+    margin: 12px;
+    margin-top: 10px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #3a3a3a;
+}
+
+.user-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.user-username {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.user-saldo {
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.refresh-btn {
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--accent);
+    transition: 0.2s ease;
+}
+
+.refresh-btn:active {
+    transform: rotate(180deg) scale(0.9);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <img src="logo.png" alt="Logo">
+    <button class="hamburger" id="hamburger" aria-label="Buka menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+</header>
+
+<!-- MENU KATEGORI -->
+<div class="menu-kategori" id="menuKategori">
+    <a href="togel.html"><i class="fa-solid fa-dice-five"></i><span>Togel</span></a>
+    <a href="slot.html"><i class="fa-solid fa-coins"></i><span>Slot</span></a>
+    <a href="casino.html"><i class="fa-solid fa-chess-queen"></i><span>Casino</span></a>
+    <a href="games.html"><i class="fa-solid fa-gamepad"></i><span>Games</span></a>
+    <a href="sports.html"><i class="fa-solid fa-futbol"></i><span>Sports</span></a>
+    <a href="promo.html"><i class="fa-solid fa-gift"></i><span>Promo</span></a>
+            <a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i>Keluar</a>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-box">
+    <div class="marquee-text">Raih Kemenangan anda di MELEDAK78 Akun baru pasti WD dan JP. Bonus rollingam 10% dari hasil deposit, rollingan gede member baru dan member lama pasti di manja!</div>
+</div>
+
+<!-- BANNER SLIDER -->
+<div class="slider-container" id="sliderContainer">
+    <div class="slider-wrapper" id="sliderWrapper">
+        <img src="Banner1.jpg" alt="Banner 1" loading="lazy">
+        <img src="Banner2.jpg" alt="Banner 2" loading="lazy">
+        <img src="Banner3.jpg" alt="Banner 3" loading="lazy">
+        <img src="Banner4.jpg" alt="Banner 4" loading="lazy">
+        <img src="Banner5.jpg" alt="Banner 5" loading="lazy">
+    </div>
+
+    <div class="dots" id="sliderDots" aria-hidden="true"></div>
+</div>
+
+<!-- USER INFO -->
+<div class="user-info-box">
+    <div class="user-left">
+        <div class="user-username" id="displayUsername">Username</div>
+        <div class="user-saldo">Rp <span id="displaySaldo">0.00</span></div>
+    </div>
+
+    <i class="fa-solid fa-rotate-right refresh-btn" id="refreshSaldo"></i>
+</div>
+<!-- BUTTON LOGIN / DAFTAR JIKA BELUM LOGIN -->
+<div id="authButtons" style="
+    display: none;
+    margin: 0 12px;
+    margin-top: -5px;
+    padding: 12px;
+    background: #2b2b2b;
+    border-radius: 12px;
+    border: 1px solid #3a3a3a;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+">
+    <a href="daftar.html" style="
+        flex: 1;
+        background: #00d0ff;
+        padding: 10px;
+        text-align: center;
+        border-radius: 10px;
+        color: black;
+        font-weight: bold;
+        text-decoration: none;
+    ">Daftar</a>
+
+    <a href="login.html" style="
+        flex: 1;
+        background: #0099cc;
+        padding: 10px;
+        text-align: center;
+        border-radius: 10px;
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+    ">Masuk</a>
+</div>
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="close-btn" id="closeSidebar">✕</div>
+        <img src="logo.png" alt="Logo">
+    </div>
+
+    <div class="sidebar-menu" id="sidebarMenu">
+        <a href="index.html"><i class="fa-solid fa-house"></i>Beranda</a>
+        <a href="promo.html"><i class="fa-solid fa-gift"></i>Promo</a>
+        <a href="tentang.html"><i class="fa-solid fa-circle-info"></i>Tentang Kami</a>
+        <a href="bantuan.html"><i class="fa-solid fa-headset"></i>Pusat Bantuan</a>
+                <a href="beranda.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i>Keluar</a>
+
+    </div>
+
+    <div class="sidebar-footer">Version 0.1.2</div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<main class="content">
+    <div class="content-box">SLOT TERBAIK</div>
+
+    <!-- GRID GAME PGSOFT -->
+    <div class="game-grid" id="gameGrid">
+        <a class="game-item" href="game1.html">
+            <img src="1.jpg" alt="1" loading="lazy">
+            <div class="game-name">Mahjong Ways</div>
+        </a>
+
+        <a class="game-item" href="game2.html">
+            <img src="2.jpg" alt="2" loading="lazy">
+            <div class="game-name">Mahjong Ways 2</div>
+        </a>
+
+        <a class="game-item" href="game3.html">
+            <img src="3.jpg" alt="3" loading="lazy">
+            <div class="game-name">Wild Bounty Shoudown</div>
+        </a>
+
+        <a class="game-item" href="game4.html">
+            <img src="4.jpg" alt="4" loading="lazy">
+            <div class="game-name">Nurassic Kingdom</div>
+        </a>
+
+        <a class="game-item" href="game5.html">
+            <img src="5.jpg" alt="5" loading="lazy">
+            <div class="game-name">Wild Bandito</div>
+        </a>
+
+        <a class="game-item" href="game6.html">
+            <img src="6.jpg" alt="6" loading="lazy">
+            <div class="game-name">Treasures Of Aztec</div>
+        </a>
+
+        <a class="game-item" href="game7.html">
+            <img src="7.jpg" alt="7" loading="lazy">
+            <div class="game-name">Queen Of Bounty</div>
+        </a>
+
+        <a class="game-item" href="game8.html">
+            <img src="111.jpg" alt="8" loading="lazy">
+            <div class="game-name">Lucky Neko</div>
+        </a>
+
+        <a class="game-item" href="game9.html">
+            <img src="9.jpg" alt="9" loading="lazy">
+            <div class="game-name">Captain'S Bounty</div>
+        </a>
+
+        <a class="game-item" href="game10.html">
+            <img src="10.jpg" alt="10" loading="lazy">
+            <div class="game-name">Leprechaun Richers</div>
+        </a>
+    </div>
+</main>
+
+<div class="blog"> <p><h2>MELEDAK 78 Situs online terpercaya sepanjang masa!</h2></p> </div>
+
+<div class="paraf"> <br>Dunia game online terus berkembang pesat dengan berbagai inovasi teknologi yang menghadirkan pengalaman bermain yang lebih seru dan interaktif.
+Salah satu platform yang semakin populer di kalangan gamer adalah MELEDAK78. Situs ini menawarkan berbagai fitur unggulan, koleksi game berkualitas, serta sistem keamanan yang canggih. Artikel ini akan membahas berbagai aspek dari MELEDAK78, termasuk keunggulan, cara login, dan link alternatif untuk akses mudah.</br> 
+<br>Mengapa Memilih MELEDAK78?</br>
+
+<p>a. Platform Terpercaya dengan teamanan Terbaik</p>
+
+MELEDAK78 merupakan platform game online yang telah mendapatkan sertifikasi keamanan tingkat tinggi, memastikan bahwa setiap pengguna dapat bermain dengan aman dan nyaman
+
+<p>b. Koleksi Game yong Beragam</p>
+
+Berbagai jenis game tersedia di MELEDAK78, mulai dari:
+
+<p>•Game Multiplayer - Bermain dengan teman atau lawan dari berbagal negara.
+
+<p>•Game RPG (Role-Playing Game) - Jelajahi dunia fantasi dengan karakter favorit.</p>
+
+<p>•Game Battle Royale - Uji kemampuan bertahan hidup di medan pertempuran.</p>
+
+<p>•Game Simulasi - Bangun dan kelola dunia virtual sesuai kreativitas Anda.
+</p>
+
+<p>•Game Petualangan - Nikmati alur cerita yang menarik dan menantang.</p>
+
+
+</div>
+
+<div class="watermark">© 2025 MELEDAK78 - All Rights Reserved</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+    <a href="index.html" class="active">
+        <i class="fa-solid fa-house"></i>
+        Home
+    </a>
+
+
+
+    <a href="https://direct.lc.chat/19394538/">
+        <i class="fa-solid fa-comments"></i>
+        Live Chat
+    </a>
+
+    
+</nav>
+
+<!-- Start of LiveChat (www.livechat.com) code -->
+<script>
+    window.__lc = window.__lc || {};
+    window.__lc.license = 19394538;
+    window.__lc.integration_name = "manual_channels";
+    window.__lc.product_name = "livechat";
+    ;(function(n,t,c){function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}var e={_q:[],_h:null,_v:"2.0",on:function(){i(["on",c.call(arguments)])},once:function(){i(["once",c.call(arguments)])},off:function(){i(["off",c.call(arguments)])},get:function(){if(!e._h)throw new Error("[LiveChatWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},call:function(){i(["call",c.call(arguments)])},init:function(){var n=t.createElement("script");n.async=!0,n.type="text/javascript",n.src="https://cdn.livechatinc.com/tracking.js",t.head.appendChild(n)}};!n.__lc.asyncInit&&e.init(),n.LiveChatWidget=n.LiveChatWidget||e}(window,document,[].slice))
+</script>
+<noscript><a href="https://www.livechat.com/chat-with/19394538/" rel="nofollow">Chat with us</a>, powered by <a href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a></noscript>
+<!-- End of LiveChat code -->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    /* ========== TOGGLE SIDEBAR ========== */
+    const hamburger = document.getElementById('hamburger');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const closeSidebarBtn = document.getElementById('closeSidebar');
+
+    function toggleSidebar() {
+        sidebar.classList.toggle('open');
+        hamburger.classList.toggle('open');
+        overlay.classList.toggle('show');
+    }
+    hamburger.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', toggleSidebar);
+    closeSidebarBtn.addEventListener('click', toggleSidebar);
+
+    /* ========== ACTIVE MENU SISTEM ========== */
+    function setActiveMenu(container) {
+        if (!container) return;
+        const items = container.querySelectorAll('a');
+        items.forEach(a => {
+            a.addEventListener('click', (e) => {
+                // allow link navigation; set active visually
+                items.forEach(i => i.classList.remove('active'));
+                a.classList.add('active');
+            });
+        });
+    }
+    setActiveMenu(document.getElementById('menuKategori'));
+    setActiveMenu(document.getElementById('sidebarMenu'));
+
+    /* ========== BANNER SLIDER (stable) ========== */
+    const sliderWrapper = document.getElementById('sliderWrapper');
+    const slides = sliderWrapper ? Array.from(sliderWrapper.children) : [];
+    const totalSlides = slides.length || 0;
+    const dotsContainer = document.getElementById('sliderDots');
+    let slideIndex = 0;
+    let slideInterval = null;
+
+    // create dots
+    function createDots() {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        for (let i=0;i<totalSlides;i++){
+            const d = document.createElement('div');
+            d.className = 'dot' + (i===0 ? ' active' : '');
+            d.dataset.index = i;
+            d.addEventListener('click', () => {
+                goToSlide(i);
+                restartInterval();
+            });
+            dotsContainer.appendChild(d);
+        }
+    }
+
+    function updateDots() {
+        if (!dotsContainer) return;
+        const dots = dotsContainer.children;
+        for (let i=0;i<dots.length;i++){
+            dots[i].classList.toggle('active', i === slideIndex);
+        }
+    }
+
+    function goToSlide(i) {
+        if (!sliderWrapper) return;
+        slideIndex = i % totalSlides;
+        sliderWrapper.style.transform = `translateX(-${slideIndex * 100}%)`;
+        updateDots();
+    }
+
+    function nextSlide() {
+        slideIndex = (slideIndex + 1) % totalSlides;
+        goToSlide(slideIndex);
+    }
+
+    function startInterval() {
+        if (slideInterval) clearInterval(slideInterval);
+        slideInterval = setInterval(nextSlide, 3000);
+    }
+    function restartInterval() { startInterval(); }
+
+    // pause on hover (better UX for mobile it's ignored)
+    const sliderContainer = document.getElementById('sliderContainer');
+    if (sliderContainer) {
+        sliderContainer.addEventListener('mouseenter', () => { if (slideInterval) clearInterval(slideInterval); });
+        sliderContainer.addEventListener('mouseleave', () => startInterval());
+        // also touch: pause while touch
+        sliderContainer.addEventListener('touchstart', () => { if (slideInterval) clearInterval(slideInterval); }, {passive:true});
+        sliderContainer.addEventListener('touchend', () => startInterval(), {passive:true});
+    }
+
+    if (totalSlides > 0) {
+        createDots();
+        goToSlide(0);
+        startInterval();
+    }
+
+    /* ========== OPTIONAL: close sidebar on navigation (small screens) ========== */
+    document.querySelectorAll('.sidebar a').forEach(a => {
+        a.addEventListener('click', () => {
+            if (window.innerWidth <= 900) toggleSidebar();
+        });
+    });
+
+    /* ========== Accessibility: keyboard ESC to close sidebar ========== */
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('open')) toggleSidebar();
+    });
+});
+/* ================== USERNAME & SALDO ================== */
+
+    // Ambil username dari localStorage
+    const userData = JSON.parse(localStorage.getItem("userData")) || null;
+
+    const usernameDisplay = document.getElementById("displayUsername");
+    const saldoDisplay = document.getElementById("displaySaldo");
+    const refreshBtn = document.getElementById("refreshSaldo");
+
+    if (userData && userData.username) {
+        usernameDisplay.textContent = userData.username;
+    } else {
+        usernameDisplay.textContent = "Guest";
+    }
+// TAMPILKAN BUTTON LOGIN/DAFTAR JIKA BELUM LOGIN
+const authButtons = document.getElementById("authButtons");
+
+if (!userData) {
+    authButtons.style.display = "flex";
+} else {
+    authButtons.style.display = "none";
+}
+    // Set saldo awal jika belum ada
+    let saldo = localStorage.getItem("saldoUser");
+    if (!saldo) {
+        saldo = 0;
+        localStorage.setItem("saldoUser", saldo);
+    }
+    saldoDisplay.textContent = Number(saldo).toFixed(2);
+
+    // ========== REFRESH SALDO ==========
+    refreshBtn.addEventListener("click", () => {
+        let saldo = localStorage.getItem("saldoUser") || 0;
+        saldoDisplay.textContent = Number(saldo).toFixed(2);
+    });
+    
+    /* ========== LOGOUT SYSTEM ========== */
+const logoutBtn = document.getElementById("logoutBtn");
+
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("userData");
+        localStorage.removeItem("saldoUser");
+
+        // Redirect ke halaman index
+        window.location.href = "index.html";
+    });
+}
+</script>
+
+</body>
+</html>

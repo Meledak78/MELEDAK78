@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEPOSIT MELEDAK78</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --accent: #00d0ff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #333;
+    color: white;
+}
+
+/* ==================== TOPBAR ==================== */
+.topbar {
+    height: 60px;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 2000; /* pastikan hamburger di atas semua */
+}
+.topbar img { height: 55px; display:block; }
+
+/* ==================== SALDO BOX ==================== */
+.saldo-box {
+    position: fixed;
+    font-size: 20px;
+    top: 75px; /* tepat di bawah topbar */
+    left: 10px;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    z-index: 1500; /* di bawah hamburger */
+}
+.saldo-box .refresh-btn {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 18px;
+    transition: 0.2s;
+}
+.saldo-box .refresh-btn:active {
+    transform: rotate(180deg) scale(0.9);
+}
+
+/* ==================== ACTION BOXES ==================== */
+.action-boxes {
+    position: fixed;
+    top: 120px; /* di bawah saldo-box */
+    left: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 1500;
+    width: calc(100% - 20px);
+}
+
+.action-box {
+    flex: 1;
+    background: white;
+    color: gold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+    border-radius: 12px;
+    cursor: pointer;
+    gap: 8px;
+    text-align: center;
+    transition: 0.2s;
+    text-decoration: none;
+}
+.action-box:hover { background: #005bb5; }
+.action-box i { font-size: 28px; }
+
+/* ==================== HAMBURGER ==================== */
+.hamburger {
+    width: 36px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 2001; /* pastikan di atas semua */
+}
+.hamburger .bar {
+    width: 26px;
+    height: 3.5px;
+    background: #fff;
+    border-radius: 2px;
+    transition: 0.25s ease;
+}
+.hamburger.open .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.open .bar:nth-child(2) { opacity: 0; }
+.hamburger.open .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -260px;
+    width: 260px;
+    height: 100%;
+    background: #1e1e1e;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.4);
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    z-index: 1800;
+}
+.sidebar.open { right: 0; }
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    height: 60px;
+    background: #222;
+    border-bottom: 1px solid #333;
+}
+.sidebar-header img { height: 40px; }
+.close-btn {
+    font-size: 22px;
+    cursor: pointer;
+    color: #fff;
+    user-select: none;
+}
+
+/* Menu sidebar */
+.sidebar-menu {
+    padding-top: 20px;
+    flex: 1;
+}
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin: 8px 10px;
+    font-size: 15px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    background: #222;
+    transition: 0.18s ease;
+}
+.sidebar a i { font-size: 18px; width: 24px; text-align:center; }
+.sidebar a:hover { background:#2c2c2c; transform: translateY(-2px); }
+.sidebar a.active { background: var(--accent); color:#000; }
+.sidebar a.active i { color:#000; }
+
+/* Overlay */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1700;
+}
+.overlay.show { display:block; }
+.transfer-text {
+    position: fixed;
+    top: 240px; /* sesuaikan posisi di bawah kotak action */
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 1500;
+}
+.bank-info {
+    position: fixed;
+    top: 285px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px 20px;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.6;
+    color: white;
+    z-index: 1500;
+    backdrop-filter: blur(3px);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+.bank-info p {
+    margin: 4px 0;
+    font-weight: 500;
+}
+.bank-info span {
+    color: #00d0ff;
+    font-weight: bold;
+}
+
+.nominal-box {
+    position: fixed;
+    top: 410px; /* sesuaikan posisi di bawah bank-info */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 16px;
+    color: white;
+    z-index: 1500;
+    backdrop-filter: blur(3px);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+.nominal-box label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.nominal-box input {
+    width: 90%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+.nominal-box .display-nominal {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #00d0ff;
+}
+.nominal-box button {
+    background: var(--accent);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.nominal-box button:hover {
+    background: #00a8cc;
+}
+
+.peraturan-box {
+    position: fixed;
+    top: 580px; /* tepat di bawah nominal-box */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px 20px;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 14px;
+    color: white;
+    z-index: 1500;
+    backdrop-filter: blur(3px);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+.peraturan-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #00d0ff;
+}
+.peraturan-box ul {
+    padding-left: 18px;
+    margin: 0;
+    line-height: 1.5;
+}
+.peraturan-box ul li {
+    margin-bottom: 6px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <img src="logo.png" alt="Logo">
+    <button class="hamburger" id="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+</header>
+
+<!-- Saldo Box -->
+<div class="saldo-box">
+    Rp <span id="displaySaldo">0.00</span>
+    <i class="fa-solid fa-rotate-right refresh-btn" id="refreshSaldo"></i>
+</div>
+
+<!-- Action Boxes -->
+<div class="action-boxes">
+    <div class="action-box bank" id="bankBox">
+        <i class="fa-solid fa-university"></i>
+        <span>Transfer Bank</span>
+    </div>
+    <a href="qr.html" class="action-box qris">
+        <i class="fa-solid fa-qrcode"></i>
+        <span>Qris</span>
+    </a>
+</div>
+
+<!-- Teks di bawah action boxes -->
+<div class="transfer-text">TRANSFER BANK</div>
+<!-- Teks di bawah action boxes -->
+<div class="transfer-text">TRANSFER BANK</div>
+
+<div class="bank-info">
+    <p>NAMA BANK: <span>DANA</span></p>
+    <p>NAMA REKENING: <span>JULXXX KARXXX</span></p>
+    <p>NOMOR REKENING: <span>083160666853</span></p>
+</div>
+
+<div class="nominal-box">
+    <label for="nominalInput">Input Nominal Deposit:</label>
+    <input type="number" id="nominalInput" placeholder="20.000 - 10.000.000" min="20000" max="10000000">
+    <div class="display-nominal" id="displayNominal">Rp 0</div>
+    <button id="lanjutBtn">Lanjut</button>
+</div>
+
+<div class="peraturan-box">
+    <h3>Peraturan</h3>
+    <ul>
+        <li>Minimal Deposit = Bank Transfer IDR 10.000</li>
+        <li>Untuk transfer antar bank / transfer beda mesin ATM, gunakan nominal unik contoh: 25.417, 25.673, 25.189.</li>
+        <li>Periksa rekening deposit kami yang aktif sebelum melakukan pengiriman agar deposit dapat diproses cepat.</li>
+        <li>Deposit menggunakan account bank selain yang terdaftar tidak diperbolehkan.</li>
+        <li>Setelah proses pengiriman dan pengisian form benar, deposit akan diproses dalam waktu ±5 menit.</li>
+        <li>Maksimal claim deposit 7 hari atau 1 minggu. Lewat dari itu deposit tidak bisa diproses lagi.</li>
+        <li>Hubungi customer service via live chat untuk konfirmasi status deposit.</li>
+    </ul>
+</div>
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="logo.png" alt="Logo">
+        <div class="close-btn" id="closeSidebar">✕</div>
+    </div>
+    <div class="sidebar-menu" id="sidebarMenu">
+        <a href="#"><i class="fa-solid fa-house"></i>Beranda</a>
+        <a href="#"><i class="fa-solid fa-gift"></i>Promo</a>
+        <a href="#"><i class="fa-solid fa-circle-info"></i>Tentang Kami</a>
+        <a href="#"><i class="fa-solid fa-headset"></i>Pusat Bantuan</a>
+        <a href="#"><i class="fa-solid fa-right-from-bracket"></i>Keluar</a>
+    </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.getElementById('hamburger');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const closeSidebarBtn = document.getElementById('closeSidebar');
+
+    function toggleSidebar() {
+        sidebar.classList.toggle('open');
+        hamburger.classList.toggle('open');
+        overlay.classList.toggle('show');
+    }
+
+    hamburger.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', toggleSidebar);
+    closeSidebarBtn.addEventListener('click', toggleSidebar);
+
+    // Active menu
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    if(sidebarMenu){
+      const links = sidebarMenu.querySelectorAll('a');
+      links.forEach(a => {
+        a.addEventListener('click', () => {
+          links.forEach(i => i.classList.remove('active'));
+          a.classList.add('active');
+        });
+      });
+    }
+
+    // Saldo system
+    const displaySaldo = document.getElementById('displaySaldo');
+    const refreshBtn = document.getElementById('refreshSaldo');
+    if(!localStorage.getItem('saldoUser')) localStorage.setItem('saldoUser', 0);
+    displaySaldo.textContent = Number(localStorage.getItem('saldoUser')).toFixed(2);
+    refreshBtn.addEventListener('click', () => {
+        let saldo = localStorage.getItem('saldoUser') || 0;
+        displaySaldo.textContent = Number(saldo).toFixed(2);
+    });
+
+    // Bank box klik navigasi
+    const bankBox = document.getElementById('bankBox');
+    bankBox.addEventListener('click', () => {
+        window.location.href = '#.html';
+    });
+});
+
+// Nominal input
+const nominalInput = document.getElementById('nominalInput');
+const displayNominal = document.getElementById('displayNominal');
+const lanjutBtn = document.getElementById('lanjutBtn');
+
+nominalInput.addEventListener('input', () => {
+    let value = Number(nominalInput.value);
+    if (value < 20000) value = 20000;
+    if (value > 10000000) value = 10000000;
+    displayNominal.textContent = `Rp ${value.toLocaleString('id-ID')}`;
+});
+
+lanjutBtn.addEventListener('click', () => {
+    let value = Number(nominalInput.value);
+    if (value >= 20000 && value <= 10000000) {
+        // Navigasi ke halaman lain (ganti 'lanjut.html' sesuai tujuan)
+        window.location.href = 'lanjut.html';
+    } else {
+        alert('Masukkan nominal antara Rp 20.000 - Rp 10.000.000');
+    }
+});
+</script>
+
+</body>
+</html>

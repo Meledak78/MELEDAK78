@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akun Saya MELEDAK78</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root { --accent: #00d0ff; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #222;
+    color: #fff;
+}
+
+/* TOPBAR */
+.topbar {
+    height: 60px;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 2000;
+    border-bottom: 1px solid #333;
+}
+.topbar h1 { font-size: 18px; color: #fff; margin:0; }
+
+/* CONTAINER */
+.container {
+    max-width: 420px;
+    margin: 80px auto 30px;
+    padding: 20px;
+    background: #1e1e1e;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+}
+
+/* FORM */
+h2 { text-align:center; margin-bottom:20px; color: var(--accent); }
+label { display:block; margin-top:12px; color:#ccc; font-weight:600; font-size:14px; }
+input, select {
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border:1px solid #444;
+    border-radius:10px;
+    background:#2b2b2b;
+    color:#fff;
+    font-size:14px;
+}
+input:focus, select:focus { border-color: var(--accent); box-shadow:0 0 5px #00d0ff; outline:none; }
+input[readonly] { background:#333; color:#aaa; }
+button {
+    width:100%;
+    padding:14px;
+    margin-top:22px;
+    background: var(--accent);
+    color:#000;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover { background:#00b5e6; transform:scale(1.02); }
+
+/* HR */
+hr { border:0; border-top:1px solid #444; margin:20px 0; }
+
+/* RESPONSIVE */
+@media(max-width:480px){
+    .container { margin: 70px 10px 30px; padding:15px; }
+    h2 { font-size:18px; }
+    label, input { font-size:13px; }
+    button { font-size:15px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><h1>Akun Saya</h1></div>
+
+<div class="container">
+  <form id="akunForm">
+
+    <h2>Detail Akun</h2>
+
+    <label>Username</label>
+    <input type="text" id="username" readonly>
+
+    <label>Email</label>
+    <input type="email" id="email" readonly>
+
+    <label>Nomor Telepon</label>
+    <input type="text" id="phone" readonly>
+
+    <label>Nama Bank / E-Wallet</label>
+    <input type="text" id="bank" readonly>
+
+    <label>Nama Rekening</label>
+    <input type="text" id="rekNama" readonly>
+
+    <label>Nomor Rekening</label>
+    <input type="text" id="rekNomor" readonly>
+
+    <label>Saldo</label>
+    <input type="text" id="saldo" readonly>
+
+    <hr>
+
+    <label>Password Baru</label>
+    <input type="password" id="newPassword">
+
+    <label>Konfirmasi Password Baru</label>
+    <input type="password" id="confirmPassword">
+
+    <button type="submit">Simpan Perubahan</button>
+  </form>
+</div>
+
+<script>
+// Ambil data user dari localStorage
+const userData = JSON.parse(localStorage.getItem("userData") || "{}");
+if(userData){
+  document.getElementById("username").value = userData.username || "";
+  document.getElementById("email").value = userData.email || "";
+  document.getElementById("phone").value = userData.phone || "";
+  document.getElementById("bank").value = userData.bank || "";
+  document.getElementById("rekNama").value = userData.rekNama || "";
+  document.getElementById("rekNomor").value = userData.rekNomor || "";
+  document.getElementById("saldo").value = localStorage.getItem("saldoUser") || "0";
+}
+
+// Ganti password
+document.getElementById("akunForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const newPassword = document.getElementById("newPassword").value.trim();
+  const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+  if(newPassword || confirmPassword){
+    if(newPassword !== confirmPassword){
+      alert("Password baru dan konfirmasi tidak sama!");
+      return;
+    }
+    userData.password = newPassword;
+    localStorage.setItem("userData", JSON.stringify(userData));
+    alert("Password berhasil diperbarui!");
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+  } else {
+    alert("Tidak ada perubahan password.");
+  }
+});
+</script>
+
+</body>
+</html>

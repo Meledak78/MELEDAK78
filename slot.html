@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slot Provider MELEDAK78</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root { --accent: #00d0ff; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    padding-bottom: 70px; /* untuk bottom nav */
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+    height: 60px;
+    background: #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1002; /* lebih tinggi dari grid */
+}
+.topbar img { height: 55px; }
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+    width: 36px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 1003; /* lebih tinggi */
+}
+.hamburger .bar {
+    width: 26px;
+    height: 3.5px;
+    background: #fff;
+    border-radius: 2px;
+    transition: 0.25s ease;
+}
+.hamburger.open .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.open .bar:nth-child(2) { opacity: 0; }
+.hamburger.open .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ===== MENU KATEGORI ===== */
+.menu-kategori {
+    position: fixed;
+    top: 60px; /* di bawah topbar */
+    left: 0;
+    right: 0;
+    background: #3C3C4C;
+    padding: 12px 8px;
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    z-index: 1001;
+}
+.menu-kategori a {
+    min-width: 90px;
+    padding: 10px 6px;
+    background: #333;
+    color: #fff;
+    border-radius: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: 0.18s;
+    align-items:center;
+}
+.menu-kategori a i { font-size: 18px; }
+.menu-kategori a:hover { background:#444; transform: translateY(-2px); }
+.menu-kategori a.active { background: var(--accent); color:#000; }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -260px;
+    width: 260px;
+    height: 100%;
+    background: #1e1e1e;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.4);
+    transition: 0.3s ease;
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1004; /* paling atas */
+}
+.sidebar.open { right: 0; }
+.sidebar-header { position: absolute; top: 0; width: 100%; height: 60px; background: #222; border-bottom:1px solid #333; display:flex; justify-content:space-between; align-items:center; padding:0 15px; }
+.close-btn { font-size: 22px; cursor:pointer; color:#fff; }
+.sidebar-menu { padding-top: 20px; flex:1; }
+.sidebar a { display:flex; align-items:center; gap:12px; padding:12px 16px; margin:8px 10px; font-size:15px; color:#fff; text-decoration:none; border-radius:8px; background:#222; transition:0.18s ease; }
+.sidebar a i { width:24px; text-align:center; font-size:18px; }
+.sidebar a:hover { background:#2c2c2c; transform:translateY(-2px); }
+.sidebar a.active { background: var(--accent); color:#000; }
+.sidebar-footer { padding:12px 0; text-align:center; color:#cfefff; border-top:1px solid #333; margin-top:auto; font-size:13px; }
+
+/* ===== OVERLAY ===== */
+.overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:1003; }
+.overlay.show { display:block; }
+
+/* ===== CONTENT ===== */
+.content { margin-top: 120px; padding: 10px; } /* 60px topbar + 60px menu kategori */
+
+/* ===== PROVIDER TITLE ===== */
+.provider-title { font-size: 18px; font-weight: bold; margin: 20px 0 10px 0; color: var(--accent); }
+
+/* ===== GRID ===== */
+.grid-container {
+    display: grid;
+    
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.grid-item {
+    background: #222;
+    color : white;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.grid-item:hover { transform: translateY(-3px); }
+.grid-item img { width: 100%; display: block; }
+.grid-item .game-name { padding: 6px 0; font-size: 14px; }
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left:0; right:0;
+    height:60px;
+    background:#1e1e1e;
+    border-top:1px solid #333;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:1001;
+}
+.bottom-nav a { flex:1; text-align:center; text-decoration:none; color:#d9d9d9; padding:6px 0; font-size:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:0.25s ease; }
+.bottom-nav a .icon { font-size:20px; margin-bottom:2px; }
+.bottom-nav a.active, .bottom-nav a:hover { color: var(--accent); }
+.grid-item video,
+.grid-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+    <img src="logo.png" alt="Logo">
+    <button class="hamburger" id="hamburger">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+</header>
+
+<!-- MENU KATEGORI -->
+<div class="menu-kategori" id="menuKategori">
+    <a href="togel.html"><i class="fa-solid fa-dice-five"></i><span>Togel</span></a>
+    <a href="slot.html"><i class="fa-solid fa-coins"></i><span>Slot</span></a>
+    <a href="casino.html"><i class="fa-solid fa-chess-queen"></i><span>Casino</span></a>
+    <a href="games.html"><i class="fa-solid fa-gamepad"></i><span>Games</span></a>
+    <a href="sports.html"><i class="fa-solid fa-futbol"></i><span>Sports</span></a>
+    <a href="promo.html"><i class="fa-solid fa-gift"></i><span>Promo</span></a>
+</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="logo.png" alt="Logo">
+        <div class="close-btn" id="closeSidebar">✕</div>
+    </div>
+    <div class="sidebar-menu">
+        <a href="beranda.html"><i class="fa-solid fa-house"></i>Beranda</a>
+        <a href="promo.html"><i class="fa-solid fa-gift"></i>Promo</a>
+        <a href="#"><i class="fa-solid fa-circle-info"></i>Tentang Kami</a>
+        <a href="#"><i class="fa-solid fa-headset"></i>Bantuan</a>
+        <a href="#"><i class="fa-solid fa-right-from-bracket"></i>Keluar</a>
+    </div>
+    <div class="sidebar-footer">Version 0.1.2</div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+<!-- PG SOFT -->
+<div class="provider-title">PROVIDER</div>
+<div class="grid-container">
+
+    <!-- Video MP4 -->
+    <a href="pgsoft.html" class="grid-item">
+        <video src="PGLogo.mp4" autoplay loop muted playsinline></video>
+        <div class="game-name"></div>
+    </a>
+    
+      <!-- Video MP4 -->
+    <a href="pp.html" class="grid-item">
+        <video src="PPLogo2.mp4" autoplay loop muted playsinline></video>
+        <div class="game-name">
+          
+        
+        </div>
+    </a>
+
+    <!-- Gambar 1.jpg -->
+    <a href="#" class="grid-item">
+        <img src="besoft.gif" alt="Mahjong Ways 2">
+        <div class="game-name">BE SOFT</div>
+    </a>
+
+    <a href="#" class="grid-item">
+        <img src="fatpanda_slot.jpg" alt="Wild Bounty Showdown">
+        <div class="game-name"></div>
+    </a>
+
+    <a href="#" class="grid-item">
+        <img src="slot_joker.jpg" alt="Jurassic Kingdom">
+        <div class="game-name"></div>
+    </a>
+
+    <a href="#" class="grid-item">
+        <img src="fastspin.jpg" alt="Wild Bandito">
+        <div class="game-name"></div>
+    </a>
+
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+    <a href="beranda.html" class="active"><div class="icon"><i class="fa-solid fa-house"></i></div><div class="label">Home</div></a>
+    <a href="dompet.html"><div class="icon"><i class="fa-solid fa-wallet"></i></div><div class="label">Deposit</div></a>
+    <a href="livechat.html"><div class="icon"><i class="fa-solid fa-comments"></i></div><div class="label">Live Chat</div></a>
+    <a href="akun.html"><div class="icon"><i class="fa-solid fa-user"></i></div><div class="label">Akun</div></a>
+</nav>
+
+<script>
+
+</script>
+
+</body>
+</html>
